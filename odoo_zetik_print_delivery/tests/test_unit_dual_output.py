@@ -77,7 +77,7 @@ class TestDeliveryDualOutput(unittest.TestCase):
 
 
 class TestDeliveryBridgeManifestAndXml(unittest.TestCase):
-    def test_manifest_is_lgpl3_and_auto_installs_with_delivery_only(self):
+    def test_manifest_is_lgpl3_and_auto_installs_with_carrier_shipping(self):
         manifest_path = BRIDGE_ROOT / "__manifest__.py"
         self.assertTrue(manifest_path.is_file(), "__manifest__.py must exist")
         manifest = ast.literal_eval(manifest_path.read_text(encoding="utf-8"))

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Part of Zetik Print Connector for Odoo. License LGPL-3.0 or later. -->
 <templates xml:space="preserve">
-    <t t-name="odoo_zetik_print.ZetikVisualMapper">
+    <t owl="1" t-name="odoo_zetik_print.ZetikVisualMapper">
         <div class="o_zetik_visual_mapper">
             <t t-if="!currentRuleId">
                 <div class="alert alert-info mb-0">

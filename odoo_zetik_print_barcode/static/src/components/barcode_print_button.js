@@ -15,7 +15,7 @@ import { executeBarcodePrint, formatHandheldToast } from "../core/barcode_print_
  */
 patch(MainComponent.prototype, "odoo_zetik_print_barcode.main_component", {
     setup() {
-        super.setup(...arguments);
+        this._super(...arguments);
         this.zetikOrm = useService("orm");
         this.zetikNotification = useService("notification");
         this.zetikState = useState({

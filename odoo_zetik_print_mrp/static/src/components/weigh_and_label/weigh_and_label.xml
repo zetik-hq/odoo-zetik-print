@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
-    <t t-name="odoo_zetik_print_mrp.WeighAndLabelWidget">
+    <t owl="1" t-name="odoo_zetik_print_mrp.WeighAndLabelWidget">
         <div class="o_zetik_shopfloor_panel card p-3 my-2">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                 <div>

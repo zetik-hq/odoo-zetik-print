@@ -15,9 +15,10 @@ class ZetikPrintRule(models.Model):
         help="Optional filter restricting shipping rules to selected delivery carriers.",
     )
     auto_print_a4_delivery_slip = fields.Boolean(
-        string="Auto-Print A4 Delivery Slip",
+        string="A4 Delivery Slip (Manual Button)",
         default=False,
-        help="Trigger the standard Odoo A4 delivery slip PDF alongside thermal label printing.",
+        help="Get the Odoo A4 delivery slip when you click Print Zetik Labels. Validating a delivery prints only the labels. "
+        "On validation, the slip does not come out by itself: Odoo 16.0 has no option for it.",
     )
 
     def _matches_delivery_carrier(self, picking):
