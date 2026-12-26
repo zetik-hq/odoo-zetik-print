@@ -46,7 +46,7 @@
                             <field name="edge_node_id"/>
                             <field name="default_pool_id"/>
                             <field name="payload_format"/>
-                            <field name="sync_package_name" invisible="model_name != 'stock.quant.package'"/>
+                            <field name="sync_package_name" invisible="model_name != 'stock.package'"/>
                             <field name="parallel_report_id"/>
                             <field name="active"/>
                         </group>

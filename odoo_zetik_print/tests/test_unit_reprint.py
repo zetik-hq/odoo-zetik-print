@@ -32,7 +32,7 @@ class TestControlledReprint(unittest.TestCase):
         original_items = [{"variables": {"sscc": "306141411234567891", "lot": "LOT-42"}}]
         plan_1 = build_reprint_dispatch_plan(
             db_name="prod_db",
-            res_model="stock.quant.package",
+            res_model="stock.package",
             res_id=88,
             existing_reprint_count=0,
             is_supervisor=True,
@@ -42,7 +42,7 @@ class TestControlledReprint(unittest.TestCase):
             original_items=original_items,
         )
         self.assertEqual(plan_1.seq, 1)
-        self.assertEqual(plan_1.idempotency_key, "odoo:prod_db:stock.quant.package:88:reprint:1")
+        self.assertEqual(plan_1.idempotency_key, "odoo:prod_db:stock.package:88:reprint:1")
         self.assertEqual(plan_1.reason, "damaged_label")
         self.assertEqual(plan_1.reason_label, REPRINT_REASON_LABELS["damaged_label"])
         self.assertEqual(plan_1.items[0]["variables"]["sscc"], "306141411234567891")
@@ -52,7 +52,7 @@ class TestControlledReprint(unittest.TestCase):
 
         plan_2 = build_reprint_dispatch_plan(
             db_name="prod_db",
-            res_model="stock.quant.package",
+            res_model="stock.package",
             res_id=88,
             existing_reprint_count=1,
             is_supervisor=True,
@@ -62,13 +62,13 @@ class TestControlledReprint(unittest.TestCase):
             original_items=original_items,
         )
         self.assertEqual(plan_2.seq, 2)
-        self.assertEqual(plan_2.idempotency_key, "odoo:prod_db:stock.quant.package:88:reprint:2")
+        self.assertEqual(plan_2.idempotency_key, "odoo:prod_db:stock.package:88:reprint:2")
 
     def test_reprint_chatter_badge_includes_supervisor_reason_key_and_escapes_html(self):
         html = render_reprint_badge(
             job_id="job-reprint-1",
             pool_name="Dock A",
-            idempotency_key="odoo:prod_db:stock.quant.package:88:reprint:1",
+            idempotency_key="odoo:prod_db:stock.package:88:reprint:1",
             operator_name="Alice <Sup>",
             reason_label="Damaged Label",
             note="Torn & smeared",
@@ -79,7 +79,7 @@ class TestControlledReprint(unittest.TestCase):
         self.assertIn("Alice &lt;Sup&gt;", html)
         self.assertIn("Damaged Label", html)
         self.assertIn("Torn &amp; smeared", html)
-        self.assertIn("odoo:prod_db:stock.quant.package:88:reprint:1", html)
+        self.assertIn("odoo:prod_db:stock.package:88:reprint:1", html)
         self.assertIn("sha512:abc123", html)
 
 

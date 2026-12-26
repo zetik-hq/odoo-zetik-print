@@ -104,7 +104,7 @@ def resolve_package_sscc(
 
 
 def build_package_sync_values(sscc: str, *, sync_package_name: bool = False) -> dict[str, str]:
-    """Build Odoo `stock.quant.package` write values, optionally syncing `name` for EDI DESADV."""
+    """Build Odoo `stock.package` write values, optionally syncing `name` for EDI DESADV."""
     validated = validate_sscc18(sscc)
     vals = {"zetik_sscc": validated}
     if sync_package_name:

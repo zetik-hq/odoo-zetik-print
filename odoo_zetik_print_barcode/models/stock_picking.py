@@ -68,7 +68,7 @@ class StockPickingBarcodeZetik(models.Model):
                     product_code = line.product_id.default_code or ""
 
         if package_id and not package_name:
-            pkg = self.env["stock.quant.package"].browse(int(package_id)).exists()
+            pkg = self.env["stock.package"].browse(int(package_id)).exists()
             if pkg:
                 package_name = pkg.name or ""
 

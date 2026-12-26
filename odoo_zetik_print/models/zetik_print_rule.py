@@ -103,12 +103,13 @@ class ZetikPrintRule(models.Model):
     sync_package_name = fields.Boolean(
         string="Sync SSCC to Package Name",
         default=False,
-        help="When enabled on packing rules, writes the allocated SSCC-18 to stock.quant.package.name.",
+        help="When enabled on packing rules, writes the allocated SSCC-18 to stock.package.name.",
     )
     parallel_report_id = fields.Many2one(
         "ir.actions.report",
         string="Parallel A4 QWeb Report",
-        help="Optional standard Odoo PDF report triggered alongside thermal label printing.",
+        help="Optional Odoo PDF report that you get when you click Print Zetik Labels on a transfer. "
+        "It needs the Zetik delivery module. Validating the transfer prints only the labels.",
     )
     mapping_ids = fields.One2many(
         "zetik.field.mapping",

@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <odoo>
     <record id="view_quant_package_form_zetik_sscc" model="ir.ui.view">
-        <field name="name">stock.quant.package.form.zetik.sscc</field>
-        <field name="model">stock.quant.package</field>
-        <field name="inherit_id" ref="stock.view_quant_package_form"/>
+        <field name="name">stock.package.form.zetik.sscc</field>
+        <field name="model">stock.package</field>
+        <field name="inherit_id" ref="stock.stock_package_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button name="action_zetik_print" string="Allocate SSCC-18 &amp; Print Pallet Label" type="object" class="btn-primary" groups="odoo_zetik_print.group_zetik_operator"/>
