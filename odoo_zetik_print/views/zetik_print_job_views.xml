@@ -60,7 +60,8 @@
                         <field name="reprint_note"/>
                     </group>
                     <group string="Error Details" attrs="{'invisible': [('error_message', '=', False)]}">
-                        <field name="error_message" nolabel="1"/>
+                        <field name="error_message" nolabel="1" colspan="2"/>
+                        <field name="next_step" nolabel="1" colspan="2" attrs="{'invisible': [('next_step', '=', False)]}"/>
                     </group>
                     <group string="Failover Summary" attrs="{'invisible': [('failover_summary', '=', False)]}">
                         <field name="failover_summary" nolabel="1"/>
